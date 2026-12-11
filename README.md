@@ -1,223 +1,410 @@
-# Tu Videojuego — Final de Aplicaciones Híbridas (2026)
+# TU VIDEOJUEGO
 
-**Integrantes:** Facundo Altuna y Francisco Olivares.  
-**Institución:** Escuela Multimedial Da Vinci.  
-**Materia:** Aplicaciones Híbridas.  
-**Trabajo:** Final, continuación y ampliación del segundo parcial.
+## Final — Aplicaciones Híbridas
 
-## Descripción
+**Escuela:** Escuela de Arte y Diseño Multimedial Da Vinci  
+**Materia:** Aplicaciones Híbridas  
+**Instancia:** Examen Final  
+**Año:** 2026
 
-Aplicación web MERN de videojuegos y jugadores, con **FrontOffice público** para consultar el catálogo, los perfiles de jugadores y filtrar por nombre, género o plataforma; y **BackOffice privado** para administrar videojuegos, jugadores y usuarios. Los formularios se validan en React y en la API. Los usuarios se registran e inician sesión mediante JWT; las contraseñas se guardan con hash bcrypt. La base de datos está en MongoDB.
+**Integrantes:**
+- Facundo Altuna
+- Francisco Olivares
 
-## Tecnologías
+---
 
-- **Frontend:** React 19, Vite 6, React Router 7, componentes funcionales, hooks, Context API y CSS responsive.
-- **Backend:** Node.js 22 o superior, Express 5, API REST con controladores, rutas, servicios y middleware.
-- **Base de datos:** MongoDB Atlas (driver MongoDB 6).
-- **Seguridad:** JWT (expiración 8 horas), bcrypt, autorización por rol en backend y PrivateRoute/AdminRoute en frontend.
+## 1. Descripción del proyecto
 
-## Estructura de carpetas
+**Tu Videojuego** es una aplicación web Full Stack desarrollada utilizando el stack MERN (MongoDB, Express, React y Node.js).
+
+El objetivo del proyecto es ofrecer una plataforma donde los usuarios puedan explorar un catálogo de videojuegos, conocer sus características y consultar información sobre jugadores.
+
+La aplicación cuenta con un área pública (FrontOffice) y un panel de administración (BackOffice), permitiendo gestionar los contenidos mediante operaciones CRUD.
+
+El proyecto fue desarrollado a partir del segundo parcial de la materia, incorporando nuevas funcionalidades, roles de usuario, rutas protegidas y despliegue en internet.
+
+## 2. Tecnologías utilizadas
+
+### Backend
+
+- **Node.js:** entorno de ejecución de JavaScript del lado del servidor.
+- **Express.js:** framework utilizado para desarrollar la API REST.
+- **MongoDB Atlas:** base de datos NoSQL alojada en la nube.
+- **JWT:** sistema de autenticación mediante tokens.
+- **bcrypt:** protección de las contraseñas mediante hashing.
+
+### Frontend
+
+- **React.js:** biblioteca utilizada para construir la interfaz.
+- **Vite:** herramienta de desarrollo y compilación.
+- **React Router:** navegación entre las diferentes páginas.
+- **Context API:** administración del estado global de autenticación.
+- **React Hooks:** manejo de estados, efectos y funcionalidades de los componentes.
+- **CSS:** diseño visual y adaptación responsive.
+
+### Despliegue
+
+- **GitHub:** repositorio del código fuente.
+- **Render:** alojamiento del backend.
+- **Vercel:** alojamiento del frontend.
+- **MongoDB Atlas:** alojamiento de la base de datos.
+
+## 3. Funcionalidades implementadas
+
+### FrontOffice — Área pública
+
+- Visualización del catálogo de videojuegos.
+- Consulta de información y detalles de cada videojuego.
+- Búsqueda de videojuegos por nombre.
+- Filtrado por género y plataforma.
+- Visualización de jugadores.
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Navegación entre páginas.
+- Interfaz responsive para computadoras, tablets y celulares.
+
+### BackOffice — Administración
+
+- Panel de administración exclusivo para administradores.
+- Gestión de videojuegos.
+- Gestión de jugadores.
+- Gestión de usuarios.
+- Creación, consulta, modificación y eliminación de registros.
+- Control de acceso mediante roles.
+- Protección de rutas privadas.
+- Validación de los datos ingresados.
+
+## 4. Entidades del sistema
+
+La aplicación utiliza tres entidades principales almacenadas en MongoDB:
+
+**Usuarios:** representan las cuentas registradas, sus datos y permisos de acceso.
+
+**Videojuegos:** contienen la información de los videojuegos disponibles en el catálogo.
+
+**Jugadores:** representan los perfiles de jugadores administrados en la plataforma.
+
+El sistema permite realizar operaciones CRUD sobre estas entidades según los permisos correspondientes.
+
+## 5. Estructura del proyecto
 
 ```text
-altuna-facundo-olivares-francisco/
+final-videojuegos/
+│
 ├── backend/
-│   ├── api/controllers/       Controladores REST
-│   ├── api/routes/            Endpoints de recursos y BackOffice
-│   ├── config/                Cliente MongoDB
-│   ├── data/                  Catálogo inicial de videojuegos
-│   ├── middleware/            JWT y roles administrativos
-│   ├── scripts/               Seed y configuración del admin
-│   ├── services/              Operaciones con colecciones
-│   ├── tests/                 Pruebas de validación
-│   ├── utils/                 Validación de datos
-│   ├── app.js                 Configuración de Express
-│   ├── main.js                Inicio del servidor
-│   ├── .env.example           Plantilla de configuración
-│   └── package.json
+│   ├── api/
+│   │   ├── controllers/
+│   │   └── routes/
+│   ├── config/
+│   ├── data/
+│   ├── middleware/
+│   ├── scripts/
+│   ├── services/
+│   ├── tests/
+│   ├── utils/
+│   ├── app.js
+│   ├── main.js
+│   ├── package.json
+│   └── .env.example
+│
 ├── frontend/
-│   ├── src/components/        Layout, Protected, AdminRoute
-│   ├── src/context/           AuthContext: sesión y estado
-│   ├── src/pages/             Vistas públicas y de administración
-│   ├── src/services/          Funciones fetch de API
-│   ├── src/utils/             Validaciones de formulario
-│   ├── src/style.css          Estilos y media queries
-│   ├── .env.example           Plantilla de frontend
-│   ├── vite.config.js         Dev server y proxy API
-│   └── package.json
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
 └── README.md
 ```
 
-## Requisitos para ejecutarlo
+El frontend y el backend se encuentran separados para mantener una organización clara y facilitar el mantenimiento de la aplicación.
 
-1. Node.js 22 o superior, npm y conexión a internet.
-2. MongoDB Atlas con un clúster activo, usuario de base de datos e IP autorizada en Network Access.
-3. Dos terminales (backend y frontend). **No hacen falta Laragon, XAMPP ni Supabase.**
+## 6. Instalación del proyecto
 
-## Instalación y ejecución local
+### Requisitos previos
 
-### 1. Backend
+Para ejecutar el proyecto localmente se necesita:
 
-Abrir una terminal en `backend`, e instalar dependencias:
+- Node.js y npm instalados.
+- Visual Studio Code u otro editor.
+- Acceso a MongoDB Atlas.
+- Una conexión a internet para acceder a la base de datos.
+
+### Paso 1. Obtener el proyecto
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/franciscoolivares123/altuna-facundo-olivares-francisco.git
+```
+
+Ingresar a la carpeta:
+
+```bash
+cd altuna-facundo-olivares-francisco
+```
+
+### Paso 2. Configurar el backend
+
+Ingresar a la carpeta del backend:
 
 ```bash
 cd backend
+```
+
+Instalar las dependencias:
+
+```bash
 npm install
 ```
 
-Crear `backend/.env` copiando `backend/.env.example` y reemplazar por valores reales:
+Crear un archivo `.env` tomando como referencia `.env.example`.
 
-```dotenv
-MONGO_URI=mongodb+srv://USUARIO:CONTRASENA@CLUSTER.mongodb.net/
-MONGO_DB=videojuegos_final
-JWT_SECRET=UNA_CLAVE_ALEATORIA_DE_AL_MENOS_32_CARACTERES
+Configurar las siguientes variables:
+
+```env
+MONGO_URI=mongodb+srv://USUARIO:CONTRASEÑA@CLUSTER.mongodb.net/
+MONGO_DB=NOMBRE_BASE_DE_DATOS
+JWT_SECRET=CLAVE_SECRETA_SEGURA
 PORT=3333
 FRONTEND_URL=http://localhost:5173
 ```
 
-La contraseña de MongoDB debe estar codificada para URL cuando tenga caracteres reservados (`@`, `#`, etc.). `MONGO_DB` determina la base de datos utilizada y puede ajustarse a una base existente del segundo parcial. Para generar el secreto JWT:
+Las credenciales deben corresponder a una base de datos MongoDB Atlas accesible para el proyecto.
+
+El archivo `.env` real no se incluye en el repositorio público por motivos de seguridad.
+
+### Paso 3. Iniciar el backend
+
+Desde la carpeta `backend` ejecutar:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+npm run dev
 ```
 
-Ejecutar el seed **una vez**, si la colección no está cargada (el script no duplica videojuegos que tengan igual nombre):
+El servidor se inicia localmente en:
+
+http://localhost:3333
+
+Para comprobar el funcionamiento de la API:
+
+http://localhost:3333/api/health
+
+### Paso 4. Configurar el frontend
+
+Abrir otra terminal y acceder a la carpeta `frontend`:
+
+```bash
+cd frontend
+```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Crear el archivo `.env` del frontend, si es necesario, tomando como referencia `.env.example`.
+
+La variable de conexión a la API para producción es:
+
+```env
+VITE_API_URL=https://altuna-facundo-olivares-francisco.onrender.com
+```
+
+### Paso 5. Iniciar el frontend
+
+Ejecutar:
+
+```bash
+npm run dev
+```
+
+Abrir en el navegador:
+
+http://localhost:5173
+
+El frontend se comunica con la API REST para obtener y modificar los datos almacenados en MongoDB.
+
+## 7. Carga inicial de datos
+
+El proyecto dispone de un script para cargar videojuegos iniciales.
+
+Desde la carpeta `backend` ejecutar:
 
 ```bash
 npm run seed
 ```
 
-Iniciar el backend:
+Este procedimiento debe ejecutarse únicamente cuando sea necesario inicializar los datos. No es necesario repetirlo si la base ya contiene los registros.
+
+## 8. Autenticación y seguridad
+
+La aplicación implementa autenticación mediante JSON Web Tokens (JWT).
+
+El funcionamiento general es el siguiente:
+
+1. El usuario se registra mediante un formulario.
+2. Su contraseña se almacena protegida mediante hashing.
+3. El usuario inicia sesión con sus credenciales.
+4. El backend valida la información y genera un JWT.
+5. El frontend utiliza el token para realizar las solicitudes que requieren autenticación.
+6. El backend comprueba el token y los permisos correspondientes.
+
+Las rutas de administración se encuentran protegidas para impedir operaciones no autorizadas.
+
+La aplicación diferencia entre usuarios comunes y administradores.
+
+## 9. Administrador
+
+Para acceder al BackOffice es necesario contar con una cuenta registrada con permisos de administrador.
+
+El proyecto dispone de un comando para asignar este rol a un usuario existente.
+
+Desde la carpeta `backend`:
 
 ```bash
-npm run dev
+npm run admin -- correo@ejemplo.com
 ```
 
-La API funciona en `http://localhost:3333`, con comprobación en `http://localhost:3333/api/health`.
+Se debe reemplazar el correo de ejemplo por el correo de una cuenta registrada.
 
-### 2. Frontend
+Después de actualizar el rol, el usuario debe cerrar sesión e iniciarla nuevamente.
 
-En **otra terminal**, ejecutar:
+El panel de administración se encuentra disponible en:
 
-```bash
-cd frontend
-npm install
-npm run dev
+```text
+/admin
 ```
 
-Abrir `http://localhost:5173`. Vite redirige las llamadas `/api` a `http://localhost:3333` en desarrollo. **No hay que poner la URI ni credenciales de MongoDB en el frontend.**
+Solo los usuarios autorizados pueden acceder a sus funcionalidades.
 
-### 3. Crear administrador
+## 10. API REST
 
-1. Registrarse normalmente en la web con una cuenta propia (las cuentas nuevas tienen rol `usuario`).
-2. En una terminal dentro de `backend` ejecutar:
+El backend utiliza una API REST para comunicar el frontend con la base de datos.
 
-```bash
-npm run admin -- correo-registrado@ejemplo.com
-```
+Los recursos principales del sistema son:
 
-3. Cerrar sesión y volver a iniciarla. Aparece la opción **Administración** en la navegación; entrar a `/admin`.
+- Autenticación de usuarios.
+- Gestión de usuarios.
+- Gestión de videojuegos.
+- Gestión de jugadores.
+- Administración.
 
-Esto evita que cualquier persona se asigne el rol `admin` desde el registro público. **No se incluye usuario o contraseña administrativa real en este repositorio.**
+Las operaciones CRUD utilizan los métodos HTTP correspondientes:
 
-## Funcionalidades principales
+| Método | Operación |
+|---|---|
+| GET | Consultar información |
+| POST | Crear un registro |
+| PUT / PATCH | Modificar un registro |
+| DELETE | Eliminar un registro |
 
-### FrontOffice (público)
+Las rutas se organizan mediante routers, controladores y servicios, utilizando middlewares para validar la autenticación y los permisos.
 
-- Catálogo de videojuegos con portada, ficha de detalle, enlaces oficiales y filtros por género, nombre y plataforma.
-- Listado de jugadores.
-- Registro e inicio de sesión. Manejo de sesión con Context API y JWT.
-- Página de error para rutas inexistentes, diseño responsive con menú hamburguesa y mensajes de estado.
+## 11. React y manejo del estado
 
-### BackOffice (solo administradores)
+El frontend utiliza componentes funcionales de React y hooks.
 
-- Panel `/admin` con resumen de cantidad de usuarios, videojuegos activos y jugadores.
-- CRUD completo de videojuegos: alta, listado, edición y baja lógica (no borra físicamente el documento).
-- CRUD completo de jugadores: alta, listado, edición y eliminación.
-- CRUD de usuarios: alta, listado, edición (nombre, email, rol y cambio de contraseña opcional) y eliminación.
-- Se impide eliminar o quitar el rol admin a la cuenta administradora que está operando.
-- Formularios con feedback, validaciones y estados de carga.
+La navegación entre las diferentes páginas se implementa con React Router.
 
-### Roles y seguridad
+La autenticación se administra mediante Context API, permitiendo compartir la información del usuario entre componentes.
 
-- **Invitado:** consulta el FrontOffice, sin acceso a funciones de edición.
-- **Usuario:** puede ingresar con su cuenta, pero no gestionar los contenidos.
-- **Administrador:** puede gestionar contenidos y usuarios desde el BackOffice.
-- Rutas protegidas en React (`Protected`, `AdminRoute`) y controles independientes en Express (`requireAuth`, `requireAdmin`). El servidor comprueba el rol de MongoDB al autorizar cada petición: ocultar botones no es una medida de seguridad.
-- Contraseñas hasheadas con bcrypt; respuestas de usuarios nunca contienen `passwordHash`.
+Se utilizan componentes para controlar el acceso a las rutas privadas y a las páginas de administración.
 
-## Rutas API REST
+La lógica de comunicación con la API se encuentra separada de las vistas, mejorando la organización y el mantenimiento del código.
 
-| Método | URI | Permiso | Acción |
-|---|---|---|---|
-| GET | `/api/health` | Público | Comprobar backend |
-| POST | `/api/auth/registro` | Público | Registrar cuenta |
-| POST | `/api/auth/login` | Público | Obtener JWT |
-| GET | `/api/auth/yo` | Autenticado | Consultar sesión |
-| GET | `/api/videojuegos` | Público | Listar y filtrar videojuegos |
-| GET | `/api/videojuegos/:id` | Público | Ver videojuego |
-| POST | `/api/videojuegos` | Admin | Crear videojuego |
-| PUT | `/api/videojuegos/:id` | Admin | Modificar videojuego |
-| DELETE | `/api/videojuegos/:id` | Admin | Baja lógica |
-| GET | `/api/jugadores` | Público | Listar jugadores |
-| GET | `/api/jugadores/:id` | Público | Ver jugador |
-| POST | `/api/jugadores` | Admin | Crear jugador |
-| PUT | `/api/jugadores/:id` | Admin | Modificar jugador |
-| DELETE | `/api/jugadores/:id` | Admin | Eliminar jugador |
-| GET | `/api/admin/resumen` | Admin | Estadísticas |
-| GET | `/api/admin/usuarios` | Admin | Listar usuarios |
-| POST | `/api/admin/usuarios` | Admin | Crear usuario |
-| PUT | `/api/admin/usuarios/:id` | Admin | Modificar usuario |
-| DELETE | `/api/admin/usuarios/:id` | Admin | Eliminar usuario |
+## 12. Validaciones
 
-El token se envía en `Authorization: Bearer <token>`. Respuestas JSON; códigos HTTP como 200, 201, 204, 400, 401, 403, 404 y 409.
+Se implementan validaciones tanto en el frontend como en el backend.
 
-## Pruebas
+Entre ellas:
 
-En `backend`:
+- Control de campos obligatorios.
+- Validación de los datos ingresados.
+- Verificación de credenciales.
+- Control de permisos.
+- Prevención de operaciones no autorizadas.
+- Manejo y visualización de errores.
 
-```bash
-npm run check
-```
+Las validaciones del backend permiten proteger la integridad de los datos independientemente de la interfaz del usuario.
 
-En `frontend`:
+## 13. Diseño responsive
 
-```bash
-npm run build
-```
+La aplicación está desarrollada con un diseño adaptable a diferentes tamaños de pantalla.
 
-**Pruebas manuales:** registro válido e inválido, login correcto e incorrecto, rutas protegidas sin iniciar sesión, rechazo 403 para un usuario común que envía POST/PUT/DELETE a la API, alta/edición/eliminación de videojuegos y jugadores como administrador, alta/edición/eliminación de usuarios (sin eliminar la propia cuenta), persistencia en Atlas, actualización de la página, filtro combinado y responsive móvil.
+Se utilizan CSS y media queries para organizar el contenido en computadoras, tablets y dispositivos móviles.
 
-## Publicación en internet — requisito del final
+El diseño incluye tarjetas de videojuegos, formularios, botones, filtros y un menú de navegación adaptable.
 
-El proyecto está preparado para un despliegue con dos servicios: **API Node.js** y **frontend estático React**. El despliegue **no se realiza automáticamente** al descargar este ZIP: hay que configurar una cuenta de hosting y cargar los secretos.
+## 14. Despliegue público
 
-**Ejemplo con un host Node.js para la API (p. ej., Render, si ofrece instancia gratuita vigente):**
+El proyecto se encuentra publicado en internet mediante servicios de alojamiento gratuitos.
 
-1. Subir este repositorio a GitHub **sin archivos `.env`**.
-2. Crear un servicio web Node, directorio raíz `backend`, comando de build `npm ci`, comando de inicio `npm start`.
-3. Agregar a las variables del host `MONGO_URI`, `MONGO_DB`, `JWT_SECRET`, `FRONTEND_URL`. El host establece `PORT` si es necesario. Activar MongoDB Atlas y permitir las IP de origen del host según su configuración de red.
-4. Visitar `https://URL-DEL-BACKEND/api/health` y comprobar la respuesta.
+### Frontend — Vercel
 
-**Ejemplo con un host de sitios estáticos (p. ej., Netlify o Vercel):**
+https://altuna-facundo-olivares-francisco-aabu6qa0m.vercel.app
 
-1. Crear un sitio con directorio raíz `frontend`, build `npm ci && npm run build`, salida `dist`.
-2. Definir antes del build la variable `VITE_API_URL=https://URL-DEL-BACKEND` **sin `/api` al final**. `frontend/public/_redirects` permite rutas SPA en hosts compatibles; también se incluye `frontend/vercel.json`.
-3. Establecer `FRONTEND_URL=https://URL-DEL-FRONTEND` en el host del backend, sin barra final, y reiniciar API.
-4. Verificar registro, JWT, CRUD administrativo y acceso directo a `/admin` desde internet.
+### Backend — Render
 
-**Para entregar:** agregar al final del README los enlaces reales del frontend público y de la API, una vez publicados. Los enlaces no pueden inventarse sin crear los servicios.
+https://altuna-facundo-olivares-francisco.onrender.com
 
-- FrontOffice publicado: **PENDIENTE DE DESPLIEGUE**
-- API publicada: **PENDIENTE DE DESPLIEGUE**
+### Estado de la API
 
-## Entrega
+https://altuna-facundo-olivares-francisco.onrender.com/api/health
 
-Comprimir `frontend/`, `backend/` y este `README.md` en `altuna-facundo-olivares-francisco.zip`. Incluir `package.json` y archivos de bloqueo. Excluir `node_modules`, `dist`, contraseñas y `.env` reales; los `.env` se entregan **por separado y en un canal privado autorizado** si el profesor los solicita. No usar credenciales expuestas anteriormente: cambiarlas en MongoDB Atlas y actualizar la configuración.
+### Repositorio GitHub
 
-## Decisiones técnicas
+https://github.com/franciscoolivares123/altuna-facundo-olivares-francisco
 
-- **MongoDB:** colecciones `usuarios`, `videojuegos`, `jugadores`; los usuarios tienen `rol`, un índice único en `email` y `passwordHash` en lugar de contraseña en claro.
-- **CRUD:** controlador → servicio → MongoDB. Las rutas definen permisos y las vistas React consumen los recursos desde `src/services/api.js`.
-- **JWT y roles:** `AuthContext` conserva el token durante la pestaña en `sessionStorage` y valida `/auth/yo`; el servidor verifica cada token con un secreto de al menos 32 caracteres.
-- **FrontOffice / BackOffice:** división de rutas con componentes reutilizables y control de acceso del lado del servidor.
-- **UX:** indicadores de carga, mensajes de error y diseño adaptativo. Los componentes del frontend son funcionales.
+La base de datos se encuentra alojada en MongoDB Atlas.
+
+**Nota:** el backend utiliza el plan gratuito de Render, por lo que puede experimentar demoras en la primera solicitud después de un período de inactividad.
+
+## 15. Pruebas realizadas
+
+Durante el desarrollo se comprobó el funcionamiento de:
+
+- Conexión con MongoDB Atlas.
+- Visualización de videojuegos.
+- Registro e inicio de sesión.
+- Persistencia de los usuarios.
+- Autenticación mediante JWT.
+- Acceso al panel de administración.
+- Operaciones CRUD.
+- Navegación entre páginas.
+- Funcionamiento del frontend y backend publicados.
+
+También se verificó que los datos de los usuarios y los permisos administrativos permanecen almacenados en MongoDB.
+
+## 16. Consideraciones de seguridad
+
+Los archivos `.env` contienen información privada y no deben publicarse en repositorios.
+
+El proyecto utiliza archivos `.env.example` para documentar las variables necesarias sin revelar contraseñas.
+
+Las credenciales utilizadas en producción se configuran directamente en los servicios de alojamiento correspondientes.
+
+## 17. Conclusión
+
+**Tu Videojuego** es una aplicación Full Stack desarrollada con el stack MERN, que integra un catálogo público de videojuegos con un sistema de administración.
+
+El proyecto incorpora autenticación JWT, gestión de usuarios, operaciones CRUD, rutas protegidas, validaciones y conexión con MongoDB Atlas.
+
+La separación entre frontend y backend permite organizar el código y mantener responsabilidades independientes.
+
+Finalmente, el despliegue en Vercel y Render permite acceder a la aplicación desde internet sin necesidad de ejecutarla localmente.
+
+---
+
+**Integrantes:** Facundo Altuna y Francisco Olivares  
+**Materia:** Aplicaciones Híbridas  
+**Instancia:** Examen Final  
+**Año:** 2026
